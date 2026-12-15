@@ -4,10 +4,8 @@
 <style>
 /* Layout: scoreboard on top, large thumb keypad below, scorecard last; one column */
 :root{--bg:#f1f5f0;--card:#fff;--fg:#14231a;--mute:#5d6e62;--line:#d3ded4;--board:#0f3d2a;--boardfg:#f3f8f2;--accent:#166b45;--on:#fff;--six:#b4620a;--out:#b3261e;--display:"Barlow Condensed","Noto Sans Sinhala",sans-serif;--text:Barlow,"Noto Sans Sinhala",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1410;--card:#161f19;--fg:#e8f0e9;--mute:#97a99c;--line:#2b3a30;--board:#143f2d;--accent:#4cc28a;--on:#06170e;--six:#f0a444;--out:#ff7b72;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1410;--card:#161f19;--fg:#e8f0e9;--mute:#97a99c;--line:#2b3a30;--board:#143f2d;--accent:#4cc28a;--on:#06170e;--six:#f0a444;--out:#ff7b72;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%232f9e6a' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(55 60) rotate(40)'%3E%3Crect x='-10' y='-8' width='20' height='60' rx='7'/%3E%3Cpath d='M-4-8v-30h8v30'/%3E%3C/g%3E%3Ccircle cx='172' cy='55' r='19'/%3E%3Cpath d='M163 39q15 16 1 33M171 36q17 19 2 37'/%3E%3Cpath d='M148 205v-55M166 205v-55M184 205v-55M146 146h20M168 146h20'/%3E%3Ccircle cx='55' cy='180' r='8'/%3E%3C/svg%3E");color:var(--fg);font:16px/1.45 var(--text);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--text);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
 main{max-width:520px;margin:auto}
 main,#app{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 h1,h2{font-family:var(--display);margin:0}
@@ -37,7 +35,7 @@ th{color:var(--mute);font-weight:500}
 small{color:var(--mute)}
 header{display:flex;align-items:center;gap:12px;background:var(--board);color:var(--boardfg);border-radius:10px;padding:10px 14px}
 .match{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
-main{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);grid-template-rows:auto auto 1fr}footer{display:grid;justify-items:start;align-self:end;gap:2px;padding-top:8px}footer svg{border-radius:4px;width:56px;height:56px}footer small{background:var(--card);padding:1px 6px;border-radius:4px;font-size:10px}
+main{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);grid-template-rows:auto auto auto 1fr}footer{display:grid;justify-items:start;align-self:end;gap:2px;padding-top:8px}footer svg{border-radius:4px;width:56px;height:56px}footer small{background:var(--card);padding:1px 6px;border-radius:4px;font-size:10px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .row{grid-template-columns:minmax(0,1fr) auto;align-items:center}.row button{padding-inline:14px}
 .row.plain{border:0;padding:0}.champ{text-align:center;border-color:var(--six)}
@@ -51,6 +49,16 @@ main{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);grid-template-
 }
 header svg{flex:none}header h1{line-height:1.1}
 
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%232f9e6a' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(55 60) rotate(40)'%3E%3Crect x='-10' y='-8' width='20' height='60' rx='7'/%3E%3Cpath d='M-4-8v-30h8v30'/%3E%3C/g%3E%3Ccircle cx='172' cy='55' r='19'/%3E%3Cpath d='M163 39q15 16 1 33M171 36q17 19 2 37'/%3E%3Cpath d='M148 205v-55M166 205v-55M184 205v-55M146 146h20M168 146h20'/%3E%3Ccircle cx='55' cy='180' r='8'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%232f9e6a' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(55 60) rotate(40)'%3E%3Crect x='-10' y='-8' width='20' height='60' rx='7'/%3E%3Cpath d='M-4-8v-30h8v30'/%3E%3C/g%3E%3Ccircle cx='172' cy='55' r='19'/%3E%3Cpath d='M163 39q15 16 1 33M171 36q17 19 2 37'/%3E%3Cpath d='M148 205v-55M166 205v-55M184 205v-55M146 146h20M168 146h20'/%3E%3Ccircle cx='55' cy='180' r='8'/%3E%3C/svg%3E");-webkit-mask-size:240px;mask-size:240px}
+.hl{border:2px solid var(--accent);border-radius:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}.keys.hl{padding:8px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.themes button{min-height:38px;font-size:12px;padding:2px;display:grid;justify-items:center;gap:1px;line-height:1.1}
+.themes i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}.themes button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg)}
+.balls button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+#big{position:fixed;inset:0;z-index:20;background:var(--board);color:var(--boardfg);display:grid;align-content:center;justify-items:center;gap:2vh;text-align:center;padding:4vh 4vw;font-variant-numeric:tabular-nums;overflow:hidden}
+#big .t{font:600 min(4vw,5vh) var(--text);opacity:.85}#big .team{font:700 min(8vw,10vh) var(--display)}#big .sc{font:700 min(30vw,42vh)/1 var(--display)}
+#big .ov{font:600 min(6vw,8vh) var(--display)}#big .tg{font:700 min(6vw,8vh) var(--display);color:var(--six)}#big .bt{font:600 min(5vw,6.5vh) var(--text)}
+#big .balls{justify-content:center}#big .balls i{border-color:currentColor;font-size:min(4vw,5vh);min-width:1.6em;line-height:1.6}
+#big button{position:absolute;top:2vh;right:2vw;min-height:44px;padding:0 16px;background:transparent;color:inherit}
 #robotTrack{justify-self:stretch;position:relative;height:116px;overflow:hidden}
 #robot{position:absolute;bottom:0;left:0;height:112px;width:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #robot:active{cursor:grabbing}
@@ -76,7 +84,9 @@ header svg{flex:none}header h1{line-height:1.1}
 <circle cx="19" cy="42" r="8" fill="#b3261e"/><path d="M14 36q8 6 4 14" fill="none" stroke="#fff" stroke-width="1.5"/>
 </svg>
 <h1>Cricket Scorer</h1>
+<button id="lang" data-a="lang" style="margin-left:auto;min-height:36px;padding:0 12px;font-size:14px" aria-label="Language">EN</button>
 </header>
+<div id="themes" class="themes" role="group" aria-label="Theme"></div>
 <div id="app"></div>
 <footer><div id="robotTrack"><svg id="robot" viewBox="0 0 130 125" role="img" aria-label="Sri Lanka flag එක උස්සගෙන ඉන්න robot කෙනා. අදින්න පුළුවන්.">
 <g class="bodyAll">
@@ -107,11 +117,33 @@ header svg{flex:none}header h1{line-height:1.1}
 </g></g></g></svg></div><svg width="56" height="56" viewBox="0 0 45 45" role="img" aria-label="Developer QR code" shape-rendering="crispEdges"><rect width="45" height="45" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM40 12h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM23 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM37 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM38 15h1v1h-1zM39 15h1v1h-1zM40 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM38 16h1v1h-1zM40 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM30 17h1v1h-1zM36 17h1v1h-1zM38 17h1v1h-1zM39 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM38 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM38 19h1v1h-1zM39 19h1v1h-1zM40 19h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM38 20h1v1h-1zM40 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM36 21h1v1h-1zM37 21h1v1h-1zM39 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM37 22h1v1h-1zM38 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM38 23h1v1h-1zM40 23h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM37 24h1v1h-1zM38 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM35 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM38 28h1v1h-1zM40 28h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM36 29h1v1h-1zM38 29h1v1h-1zM40 29h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM38 31h1v1h-1zM39 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM40 32h1v1h-1zM12 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM39 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM17 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM26 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM20 37h1v1h-1zM23 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM30 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM17 38h1v1h-1zM18 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM24 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM31 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM38 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM17 39h1v1h-1zM18 39h1v1h-1zM21 39h1v1h-1zM25 39h1v1h-1zM26 39h1v1h-1zM28 39h1v1h-1zM31 39h1v1h-1zM32 39h1v1h-1zM33 39h1v1h-1zM35 39h1v1h-1zM38 39h1v1h-1zM39 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM15 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM23 40h1v1h-1zM24 40h1v1h-1zM25 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM31 40h1v1h-1zM33 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z" fill="#000"/></svg><small>Developer විස්තර සඳහා scan කරන්න</small></footer>
 </main>
 <script>
-const SHOW_HTML="<\!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Cricket Team Show<\/title>\n<style>\n*{box-sizing:border-box;margin:0;padding:0}\nbody{font-family:system-ui,\"Segoe UI\",sans-serif;background:#07182e;color:#fff;min-height:100vh}\nheader{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;background:#0d2a4f;border-bottom:3px solid #f5c542}\nheader img{width:60px;height:60px;object-fit:contain;display:none}\nh1{font-size:clamp(20px,4vw,36px);text-transform:uppercase;overflow-wrap:anywhere}\ninput,select,button{font:inherit;border-radius:8px;border:1px solid #3b5b85;padding:8px;background:#0b2240;color:#fff}\ninput,select{width:100%;min-width:0}\nbutton{cursor:pointer;background:#1d4a82;padding:10px 16px}\nbutton.main{background:#f5c542;color:#07182e;font-weight:700;border:0}\n#setup{max-width:1100px;margin:auto;padding:16px}\n.box,.card{background:#0f2b4f;border:1px solid #2b4d78;border-radius:12px;padding:12px}\n.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}\n.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}\n.card{display:flex;flex-direction:column;gap:7px}\n.photo{width:96px;height:96px;border-radius:50%;margin:auto;border:3px solid #f5c542;background:#1a3b66 center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;cursor:pointer;flex:none}\n.roles{display:flex;justify-content:space-around}\n.roles input{width:auto}\n.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}\n#msg{text-align:center;color:#ffb4a8;margin-top:10px;min-height:1.4em}\n#show{display:none;padding:12px}\n.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,260px);gap:12px}\n.stage{display:grid;grid-template-columns:1fr 2.4fr 1fr;align-items:center;gap:10px;min-height:60vh}\n.side{opacity:.55;text-align:center;transform:scale(.9);cursor:pointer;min-width:0;overflow-wrap:anywhere}\n.side .photo{width:100%;max-width:130px;height:auto;aspect-ratio:1}\n.side small{display:block;color:#f5c542;margin-bottom:6px}\n.hero{text-align:center;background:linear-gradient(160deg,#174377,#0b2240);border:2px solid #f5c542;border-radius:20px;padding:18px 10px;min-width:0;overflow-wrap:anywhere}\n.hero.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}\n@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}\n.hero .photo{width:min(100%,280px);height:auto;aspect-ratio:1;font-size:70px;cursor:default}\n.hero h2{font-size:clamp(18px,3.5vw,34px);margin:10px 0}\n.hero p{margin:4px 0;font-size:clamp(13px,1.8vw,19px)}\n.badge{display:inline-block;background:#f5c542;color:#07182e;border-radius:20px;padding:2px 10px;font-weight:700;margin:2px;font-size:14px}\n.progress{height:6px;background:#ffffff22;border-radius:4px;margin-top:12px;overflow:hidden}\n#fill{height:100%;width:0;background:#f5c542}\naside{align-self:start;min-width:0}\nh3{color:#f5c542;text-align:center;margin-bottom:8px;text-transform:uppercase;overflow-wrap:anywhere}\nol{list-style:none}\nli{padding:8px;border-radius:8px;margin-bottom:4px;background:#0f2b4f;cursor:pointer;font-size:clamp(12px,1.6vw,16px);overflow-wrap:anywhere}\nli.on{background:#f5c542;color:#07182e;font-weight:700}\n@media(max-width:600px){\n #show{padding:6px}\n .layout{grid-template-columns:minmax(0,1fr) 105px;gap:6px}\n .stage{grid-template-columns:1fr 1fr;align-content:center}\n .hero{grid-column:1/-1;grid-row:1}\n}\n<\/style>\n<\/head>\n<body>\n<header><button id=\"home\" hidden>← Scorer<\/button><img id=\"hLogo\" alt=\"Team logo\"><h1 id=\"hName\">My Cricket Team<\/h1><\/header>\n\n<main id=\"setup\">\n  <div class=\"box team\">\n    <label>Team Name<input id=\"teamName\" placeholder=\"Team eke nama\"><\/label>\n    <label>Team Logo<input type=\"file\" id=\"logo\" accept=\"image/*\"><\/label>\n  <\/div>\n  <div class=\"grid\" id=\"grid\"><\/div>\n  <div id=\"msg\"><\/div>\n  <div class=\"bar\">\n    <button class=\"main\" id=\"start\">▶ Start Show<\/button>\n    <button id=\"clear\">Clear All<\/button>\n    <button id=\"down\">⬇ Backup Download<\/button>\n    <button id=\"up\">⬆ Backup Upload<\/button>\n    <input type=\"file\" id=\"backupFile\" accept=\".json,application/json\" hidden>\n  <\/div>\n<\/main>\n\n<section id=\"show\">\n  <div class=\"layout\">\n    <div>\n      <div class=\"stage\">\n        <div class=\"side\" id=\"prev\"><\/div>\n        <div class=\"hero\" id=\"hero\"><\/div>\n        <div class=\"side\" id=\"next\"><\/div>\n      <\/div>\n      <div class=\"progress\"><div id=\"fill\"><\/div><\/div>\n      <div class=\"bar\">\n        <button id=\"bPrev\">⏮ Previous<\/button>\n        <button class=\"main\" id=\"bPlay\">⏸ Pause<\/button>\n        <button id=\"bNext\">Next ⏭<\/button>\n        <button id=\"bFull\">⛶ Full<\/button>\n        <button id=\"bBack\">✎ Edit<\/button>\n      <\/div>\n    <\/div>\n    <aside><h3 id=\"sideName\"><\/h3><ol id=\"list\"><\/ol><\/aside>\n  <\/div>\n<\/section>\n\n<script>\nconst KEY='cricketTeamShow', DURATION=5000;\nconst $=id=>document.getElementById(id);\nconst blank=()=>({team:'',logo:'',captain:-1,wk:-1,\n  players:Array.from({length:11},()=>({name:'',age:'',bat:'Right Hand',bowl:'None',photo:''}))});\nconst BAT=['Right Hand','Left Hand'];\nconst BOWL=['None','Right Arm Fast','Right Arm Medium','Right Arm Off Spin','Right Arm Leg Spin','Left Arm Fast','Left Arm Medium','Left Arm Orthodox','Left Arm Wrist Spin'];\n/* Saved or uploaded data is checked field by field before use. */\nfunction clean(d){\n  if(!d||!Array.isArray(d.players)||d.players.length!==11)throw new Error('bad file');\n  const str=v=>String(v??'').slice(0,60);\n  const img=v=>/^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';\n  const role=v=>Number.isInteger(v)&&v>=0&&v<11?v:-1;\n  return {team:str(d.team),logo:img(d.logo),captain:role(d.captain),wk:role(d.wk),updated:Number(d.updated)||0,\n    players:d.players.map(p=>({name:str(p&&p.name),age:str(p&&p.age),bat:BAT.includes(p&&p.bat)?p.bat:BAT[0],bowl:BOWL.includes(p&&p.bowl)?p.bowl:BOWL[0],photo:img(p&&p.photo)}))};\n}\nlet data=blank();\ntry{data=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}\nlet host=null;\ntry{if(window.parent!==window&&window.parent.closeShow)host=window.parent}catch(e){}\nif(host){$('home').hidden=false;$('home').onclick=()=>host.closeShow()}\nconst esc=s=>String(s).replace(/[&<>\"']/g,c=>'&#'+c.charCodeAt(0)+';');\nconst nameOf=i=>data.players[i].name.trim()||'Player '+(i+1);\nconst options=(list,v)=>list.map(o=>`<option${o===v?' selected':''}>${o}<\/option>`).join('');\nconst photo=i=>{const p=data.players[i].photo;return `<div class=\"photo\" style=\"${p?`background-image:url(${p})`:''}\">${p?'':i+1}<\/div>`};\n\nfunction save(){\n  data.updated=Date.now();\n  try{localStorage.setItem(KEY,JSON.stringify(data))}\n  catch(e){$('msg').textContent='Details save karanna bari una. Page eka close kalොth details nathi wenna puluwan.'}\n}\nfunction header(){\n  $('hName').textContent=data.team||'My Cricket Team';\n  $('hLogo').style.display=data.logo?'block':'none';\n  if(data.logo)$('hLogo').src=data.logo;\n}\nfunction readImage(file,type,done){\n  if(!file)return;\n  const url=URL.createObjectURL(file),img=new Image();\n  img.onload=()=>{\n    const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');\n    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);\n    c.getContext('2d').drawImage(img,0,0,c.width,c.height);\n    URL.revokeObjectURL(url);done(c.toDataURL(type,.85));\n  };\n  img.onerror=()=>{URL.revokeObjectURL(url);$('msg').textContent='Me photo eka open karanna ba. JPG ho PNG ekak danna.'};\n  img.src=url;\n}\nfunction buildForm(){\n  $('teamName').value=data.team;\n  $('grid').innerHTML=data.players.map((p,i)=>`\n  <div class=\"card\" data-i=\"${i}\">\n    <strong>Player ${i+1}<\/strong>\n    <label title=\"Photo ekak select karanna\">${photo(i)}<input type=\"file\" accept=\"image/*\" data-k=\"photo\" hidden><\/label>\n    <input data-k=\"name\" placeholder=\"Name\" value=\"${esc(p.name)}\">\n    <input data-k=\"age\" type=\"number\" min=\"5\" max=\"80\" placeholder=\"Age\" value=\"${esc(p.age)}\">\n    <label>Batting Side<select data-k=\"bat\">${options(BAT,p.bat)}<\/select><\/label>\n    <label>Bowling Option<select data-k=\"bowl\">${options(BOWL,p.bowl)}<\/select><\/label>\n    <div class=\"roles\">\n      <label><input type=\"radio\" name=\"captain\" ${data.captain===i?'checked':''}> Captain<\/label>\n      <label><input type=\"radio\" name=\"wk\" ${data.wk===i?'checked':''}> WK<\/label>\n    <\/div>\n  <\/div>`).join('');\n}\n$('grid').addEventListener('input',e=>{\n  const card=e.target.closest('.card');if(!card)return;\n  const i=+card.dataset.i,k=e.target.dataset.k;\n  if(e.target.type==='file'){\n    readImage(e.target.files[0],'image/jpeg',src=>{\n      data.players[i].photo=src;\n      const box=card.querySelector('.photo');box.style.backgroundImage=`url(${src})`;box.textContent='';save();\n    });\n    return;\n  }\n  if(e.target.type==='radio')data[e.target.name]=i; else data.players[i][k]=e.target.value;\n  $('msg').textContent='';save();\n});\n$('teamName').oninput=e=>{data.team=e.target.value;header();save()};\n$('logo').onchange=e=>readImage(e.target.files[0],'image/png',src=>{data.logo=src;header();save()});\nlet sure=false;\n$('clear').onclick=()=>{\n  if(!sure){sure=true;$('clear').textContent='Ow, okkoma makanna';setTimeout(()=>{sure=false;$('clear').textContent='Clear All'},4000);return}\n  sure=false;$('clear').textContent='Clear All';\n  data=blank();$('logo').value='';$('msg').textContent='';save();header();buildForm();\n};\n$('down').onclick=async()=>{\n  const name=(data.team.trim().replace(/[\\\\/:*?\"<>|]+/g,'').replace(/\\s+/g,'-')||'cricket-team')+'-backup.json';\n  const blob=new Blob([JSON.stringify({type:'cricket-team-show',data})],{type:'application/json'});\n  try{\n    if(host)await host.saveFile(name,blob);\n    else{\n      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;\n      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);\n    }\n    $('msg').textContent='Download eka patan gaththa: '+name;\n  }catch(e){$('msg').textContent='Download karanna bari una. Ayeth try karanna.'}\n};\n$('up').onclick=()=>$('backupFile').click();\n$('backupFile').onchange=async e=>{\n  const f=e.target.files[0];if(!f)return;\n  try{\n    const j=JSON.parse(await f.text());\n    data=clean(j.type==='cricket-team-show'?j.data:j.show);\n    $('logo').value='';$('msg').textContent='Backup eka damma.';\n    save();header();buildForm();\n  }catch(err){$('msg').textContent='Me file eka kiyawanna ba. Team backup .json file eka select karanna.'}\n  e.target.value='';\n};\n\nlet cur=0,playing=true,elapsed=0,last=0,timer=null;\nconst badges=i=>(data.captain===i?'<span class=\"badge\">CAPTAIN<\/span>':'')+(data.wk===i?'<span class=\"badge\">WK<\/span>':'');\nfunction render(){\n  const p=data.players[cur],h=$('hero');\n  h.innerHTML=`${photo(cur)}<h2>${cur+1}. ${esc(nameOf(cur))}<\/h2><div>${badges(cur)}<\/div>\n    <p>Age: <b>${esc(p.age||'-')}<\/b><\/p><p>Batting: <b>${esc(p.bat)}<\/b><\/p><p>Bowling: <b>${esc(p.bowl)}<\/b><\/p>`;\n  h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');\n  [['prev',(cur+10)%11,'PREVIOUS'],['next',(cur+1)%11,'NEXT']].forEach(([id,i,label])=>{\n    $(id).innerHTML=`<small>${label}<\/small>${photo(i)}<div>${i+1}. ${esc(nameOf(i))}<\/div>`;\n  });\n  [...$('list').children].forEach((li,i)=>li.classList.toggle('on',i===cur));\n}\nfunction go(i){cur=(i+11)%11;elapsed=0;$('fill').style.width='0';render()}\nfunction tick(){\n  const now=Date.now();\n  if(playing){\n    elapsed+=now-last;\n    if(elapsed>=DURATION)go(cur+1);\n    $('fill').style.width=(elapsed/DURATION*100)+'%';\n  }\n  last=now;\n}\nfunction setPlay(v){playing=v;$('bPlay').textContent=v?'⏸ Pause':'▶ Play'}\n$('start').onclick=()=>{\n  if(data.captain<0||data.wk<0){$('msg').textContent='Captain saha WK select karanna.';return}\n  $('sideName').textContent=data.team||'My Cricket Team';\n  $('list').innerHTML=data.players.map((p,i)=>\n    `<li>${i+1}. ${esc(nameOf(i))}${data.captain===i?' (C)':''}${data.wk===i?' (WK)':''}<\/li>`).join('');\n  [...$('list').children].forEach((li,i)=>li.onclick=()=>go(i));\n  $('setup').style.display='none';$('show').style.display='block';window.scrollTo(0,0);\n  setPlay(true);go(0);last=Date.now();clearInterval(timer);timer=setInterval(tick,50);\n};\n$('bPrev').onclick=$('prev').onclick=()=>go(cur-1);\n$('bNext').onclick=$('next').onclick=()=>go(cur+1);\n$('bPlay').onclick=()=>setPlay(!playing);\n$('bFull').onclick=()=>{\n  if(document.fullscreenElement)document.exitFullscreen();\n  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();\n};\n$('bBack').onclick=()=>{clearInterval(timer);$('show').style.display='none';$('setup').style.display='block'};\ndocument.addEventListener('keydown',e=>{\n  if($('show').style.display!=='block')return;\n  if(e.key==='ArrowRight')go(cur+1);\n  if(e.key==='ArrowLeft')go(cur-1);\n  if(e.key===' '){e.preventDefault();if(document.activeElement)document.activeElement.blur();setPlay(!playing)}\n});\nheader();buildForm();\n<\/script>\n<\/body>\n<\/html>\n";
+const SHOW_HTML="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Cricket Team Show<\/title>\n<style>\n:root{--bg:#07182e;--card:#0f2b4f;--fg:#fff;--mute:#9fb3cc;--line:#2b4d78;--board:#0d2a4f;--boardfg:#fff;--accent:#1d4a82;--on:#fff;--six:#f5c542;--out:#ffb4a8}\n*{box-sizing:border-box;margin:0;padding:0}\nbody{font-family:system-ui,\"Segoe UI\",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}\nheader{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;background:var(--board);color:var(--boardfg);border-bottom:3px solid var(--six)}\nheader img{width:60px;height:60px;object-fit:contain;display:none}\nheader button{background:transparent;color:inherit;border-color:currentColor}\nh1{font-size:clamp(20px,4vw,36px);text-transform:uppercase;overflow-wrap:anywhere}\ninput,select,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:8px;background:var(--bg);color:var(--fg)}\ninput,select{width:100%;min-width:0}\nbutton{cursor:pointer;background:var(--accent);color:var(--on);border-color:var(--accent);padding:10px 16px}\nbutton.main{background:var(--six);color:var(--on);border:0;font-weight:700}\nbutton:disabled{opacity:.4;cursor:default}\n#setup{max-width:1100px;margin:auto;padding:16px}\n.box,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}\n.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}\n.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}\n.card{display:flex;flex-direction:column;gap:7px}\n.photo{width:96px;height:96px;border-radius:50%;margin:auto;border:3px solid var(--six);background:var(--line) center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;cursor:pointer;flex:none}\n.roles{display:flex;justify-content:space-around}\n.roles input{width:auto}\n.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}\n#msg{text-align:center;color:var(--out);margin-top:10px;min-height:1.4em}\n#show{display:none;padding:12px}\n.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,260px);gap:12px}\n.stage{display:grid;grid-template-columns:1fr 2.4fr 1fr;align-items:center;gap:10px;min-height:60vh}\n.side{opacity:.65;text-align:center;transform:scale(.9);cursor:pointer;min-width:0;overflow-wrap:anywhere}\n.side .photo{width:100%;max-width:130px;height:auto;aspect-ratio:1}\n.side small{display:block;color:var(--accent);margin-bottom:6px;font-weight:700}\n.hero{text-align:center;background:linear-gradient(160deg,var(--board),color-mix(in srgb,var(--board) 65%,#000));color:var(--boardfg);border:2px solid var(--six);border-radius:20px;padding:18px 10px;min-width:0;overflow-wrap:anywhere}\n.hero.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}\n@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}\n.hero .photo{width:min(100%,280px);height:auto;aspect-ratio:1;font-size:70px;cursor:default;background-color:#ffffff26}\n.hero h2{font-size:clamp(18px,3.5vw,34px);margin:10px 0}\n.hero p{margin:4px 0;font-size:clamp(13px,1.8vw,19px)}\n.badge{display:inline-block;background:var(--six);color:var(--on);border-radius:20px;padding:2px 10px;font-weight:700;margin:2px;font-size:14px}\n.progress{height:6px;background:var(--line);border-radius:4px;margin-top:12px;overflow:hidden}\n#fill{height:100%;width:0;background:var(--six)}\naside{align-self:start;min-width:0}\nh3{color:var(--accent);text-align:center;margin-bottom:8px;text-transform:uppercase;overflow-wrap:anywhere}\nol{list-style:none}\nli{padding:8px;border-radius:8px;margin-bottom:4px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:clamp(12px,1.6vw,16px);overflow-wrap:anywhere}\nli.on{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}\n@media(max-width:600px){\n #show{padding:6px}\n .layout{grid-template-columns:minmax(0,1fr) 105px;gap:6px}\n .stage{grid-template-columns:1fr 1fr;align-content:center}\n .hero{grid-column:1/-1;grid-row:1}\n}\n#teamBar{display:flex;gap:8px;max-width:1100px;margin:auto;padding:12px 16px 0}#teamBar select{flex:1}\n#themeBar{display:flex;flex-wrap:wrap;gap:6px;max-width:1100px;margin:auto;padding:8px 16px 0}\n#themeBar button{padding:5px 10px;font-size:13px;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--fg);border-color:var(--line)}\n#themeBar button[aria-pressed=\"true\"]{border:2px solid var(--six)}\n#themeBar i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}\n<\/style>\n<\/head>\n<body>\n<header><button id=\"home\" hidden>← Scorer<\/button><img id=\"hLogo\" alt=\"Team logo\"><h1 id=\"hName\">My Cricket Team<\/h1><\/header>\n<div id=\"teamBar\"><select id=\"teamSel\" aria-label=\"Team select karanna\"><\/select><button id=\"addTeam\">＋ New team<\/button><button id=\"delTeam\" title=\"Team eka makanna\">🗑<\/button><\/div>\n<div id=\"themeBar\"><\/div>\n\n<main id=\"setup\">\n  <div class=\"box team\">\n    <label>Team Name<input id=\"teamName\" placeholder=\"Team eke nama\"><\/label>\n    <label>Team Logo<input type=\"file\" id=\"logo\" accept=\"image/*\"><\/label>\n  <\/div>\n  <div class=\"grid\" id=\"grid\"><\/div>\n  <div id=\"msg\"><\/div>\n  <div class=\"bar\">\n    <button class=\"main\" id=\"start\">▶ Start Show<\/button>\n    <button id=\"clear\">Clear All<\/button>\n    <button id=\"down\">⬇ Backup Download<\/button>\n    <button id=\"up\">⬆ Backup Upload<\/button>\n    <input type=\"file\" id=\"backupFile\" accept=\".json,application/json\" hidden>\n  <\/div>\n<\/main>\n\n<section id=\"show\">\n  <div class=\"layout\">\n    <div>\n      <div class=\"stage\">\n        <div class=\"side\" id=\"prev\"><\/div>\n        <div class=\"hero\" id=\"hero\"><\/div>\n        <div class=\"side\" id=\"next\"><\/div>\n      <\/div>\n      <div class=\"progress\"><div id=\"fill\"><\/div><\/div>\n      <div class=\"bar\">\n        <button id=\"bPrev\">⏮ Previous<\/button>\n        <button class=\"main\" id=\"bPlay\">⏸ Pause<\/button>\n        <button id=\"bNext\">Next ⏭<\/button>\n        <button id=\"bFull\">⛶ Full<\/button>\n        <button id=\"bBack\">✎ Edit<\/button>\n      <\/div>\n    <\/div>\n    <aside><h3 id=\"sideName\"><\/h3><ol id=\"list\"><\/ol><\/aside>\n  <\/div>\n<\/section>\n\n<script>\nconst KEY='cricketTeamShow', DURATION=5000;\nconst $=id=>document.getElementById(id);\nconst uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);\nconst used=t=>!!(t.team||t.logo||t.players.some(p=>p.name||p.photo||p.age));\nconst blank=()=>({id:uid(),team:'',logo:'',captain:-1,wk:-1,\n  players:Array.from({length:11},()=>({name:'',age:'',bat:'Right Hand',bowl:'None',photo:''}))});\nconst BAT=['Right Hand','Left Hand'];\nconst BOWL=['None','Right Arm Fast','Right Arm Medium','Right Arm Off Spin','Right Arm Leg Spin','Left Arm Fast','Left Arm Medium','Left Arm Orthodox','Left Arm Wrist Spin'];\n/* Saved or uploaded data is checked field by field before use. */\nfunction clean(d){\n  if(!d||!Array.isArray(d.players)||d.players.length!==11)throw new Error('bad file');\n  const str=v=>String(v??'').slice(0,60);\n  const img=v=>/^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';\n  const role=v=>Number.isInteger(v)&&v>=0&&v<11?v:-1;\n  return {id:str(d.id).replace(/[^\\w-]/g,'')||uid(),team:str(d.team),logo:img(d.logo),captain:role(d.captain),wk:role(d.wk),updated:Number(d.updated)||0,\n    players:d.players.map(p=>({name:str(p&&p.name),age:str(p&&p.age),bat:BAT.includes(p&&p.bat)?p.bat:BAT[0],bowl:BOWL.includes(p&&p.bowl)?p.bowl:BOWL[0],photo:img(p&&p.photo)}))};\n}\nlet all=[],data;\n(function(){\n  let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}\n  for(const t of raw&&Array.isArray(raw.teams)?raw.teams:raw&&raw.players?[raw]:[]){try{all.push(clean(t))}catch(e){}}\n  if(!all.length)all=[blank()];\n  data=all.find(t=>t.id===(raw&&raw.sel))||all[0];\n})();\nlet host=null;\ntry{if(window.parent!==window&&window.parent.closeShow)host=window.parent}catch(e){}\nif(host){$('home').hidden=false;$('home').onclick=()=>host.closeShow()}\nconst esc=s=>String(s).replace(/[&<>\"']/g,c=>'&#'+c.charCodeAt(0)+';');\nconst nameOf=i=>data.players[i].name.trim()||'Player '+(i+1);\nconst options=(list,v)=>list.map(o=>`<option${o===v?' selected':''}>${o}<\/option>`).join('');\nconst photo=i=>{const p=data.players[i].photo;return `<div class=\"photo\" style=\"${p?`background-image:url(${p})`:''}\">${p?'':i+1}<\/div>`};\n\nfunction save(){\n  data.updated=Date.now();\n  try{localStorage.setItem(KEY,JSON.stringify({teams:all,sel:data.id,updated:data.updated}))}\n  catch(e){$('msg').textContent='Details save karanna bari una. Page eka close kalොth details nathi wenna puluwan.'}\n}\nfunction header(){\n  $('hName').textContent=data.team||'My Cricket Team';\n  $('hLogo').style.display=data.logo?'block':'none';\n  if(data.logo)$('hLogo').src=data.logo;\n  $('teamSel').innerHTML=all.map((t,i)=>`<option value=\"${esc(t.id)}\"${t===data?' selected':''}>${esc(t.team.trim()||'Team '+(i+1))}<\/option>`).join('');\n  $('delTeam').disabled=all.length<2;\n}\n/* Picking a team loads it into the form, and into the show if the show is open. */\nfunction pick(id){\n  const t=all.find(x=>x.id===id);if(!t)return;\n  data=t;save();$('logo').value='';$('msg').textContent='';header();buildForm();\n  if($('show').style.display==='block'){if(data.captain<0||data.wk<0)$('bBack').onclick();else startShow()}\n}\n$('teamSel').onchange=e=>pick(e.target.value);\n$('addTeam').onclick=()=>{const t=blank();all.push(t);pick(t.id);$('teamName').focus()};\nlet delSure=false;\n$('delTeam').onclick=()=>{\n  if(!delSure){delSure=true;$('delTeam').textContent='Ow, makanna';setTimeout(()=>{delSure=false;$('delTeam').textContent='🗑'},4000);return}\n  delSure=false;$('delTeam').textContent='🗑';\n  all=all.filter(t=>t!==data);pick(all[0].id);\n};\nfunction readImage(file,type,done){\n  if(!file)return;\n  const url=URL.createObjectURL(file),img=new Image();\n  img.onload=()=>{\n    const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');\n    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);\n    c.getContext('2d').drawImage(img,0,0,c.width,c.height);\n    URL.revokeObjectURL(url);done(c.toDataURL(type,.85));\n  };\n  img.onerror=()=>{URL.revokeObjectURL(url);$('msg').textContent='Me photo eka open karanna ba. JPG ho PNG ekak danna.'};\n  img.src=url;\n}\nfunction buildForm(){\n  $('teamName').value=data.team;\n  $('grid').innerHTML=data.players.map((p,i)=>`\n  <div class=\"card\" data-i=\"${i}\">\n    <strong>Player ${i+1}<\/strong>\n    <label title=\"Photo ekak select karanna\">${photo(i)}<input type=\"file\" accept=\"image/*\" data-k=\"photo\" hidden><\/label>\n    <input data-k=\"name\" placeholder=\"Name\" value=\"${esc(p.name)}\">\n    <input data-k=\"age\" type=\"number\" min=\"5\" max=\"80\" placeholder=\"Age\" value=\"${esc(p.age)}\">\n    <label>Batting Side<select data-k=\"bat\">${options(BAT,p.bat)}<\/select><\/label>\n    <label>Bowling Option<select data-k=\"bowl\">${options(BOWL,p.bowl)}<\/select><\/label>\n    <div class=\"roles\">\n      <label><input type=\"radio\" name=\"captain\" ${data.captain===i?'checked':''}> Captain<\/label>\n      <label><input type=\"radio\" name=\"wk\" ${data.wk===i?'checked':''}> WK<\/label>\n    <\/div>\n  <\/div>`).join('');\n}\n$('grid').addEventListener('input',e=>{\n  const card=e.target.closest('.card');if(!card)return;\n  const i=+card.dataset.i,k=e.target.dataset.k;\n  if(e.target.type==='file'){\n    readImage(e.target.files[0],'image/jpeg',src=>{\n      data.players[i].photo=src;\n      const box=card.querySelector('.photo');box.style.backgroundImage=`url(${src})`;box.textContent='';save();\n    });\n    return;\n  }\n  if(e.target.type==='radio')data[e.target.name]=i; else data.players[i][k]=e.target.value;\n  $('msg').textContent='';save();\n});\n$('teamName').oninput=e=>{data.team=e.target.value;header();save()};\n$('logo').onchange=e=>readImage(e.target.files[0],'image/png',src=>{data.logo=src;header();save()});\nlet sure=false;\n$('clear').onclick=()=>{\n  if(!sure){sure=true;$('clear').textContent='Ow, okkoma makanna';setTimeout(()=>{sure=false;$('clear').textContent='Clear All'},4000);return}\n  sure=false;$('clear').textContent='Clear All';\n  data=all[all.indexOf(data)]=Object.assign(blank(),{id:data.id});$('logo').value='';$('msg').textContent='';save();header();buildForm();\n};\n$('down').onclick=async()=>{\n  const name=(all.length>1?'cricket-teams':data.team.trim().replace(/[\\\\/:*?\"<>|]+/g,'').replace(/\\s+/g,'-')||'cricket-team')+'-backup.json';\n  const blob=new Blob([JSON.stringify({type:'cricket-team-show',data:{teams:all,sel:data.id}})],{type:'application/json'});\n  try{\n    if(host)await host.saveFile(name,blob);\n    else{\n      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;\n      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);\n    }\n    $('msg').textContent='Download eka patan gaththa: '+name;\n  }catch(e){$('msg').textContent='Download karanna bari una. Ayeth try karanna.'}\n};\n$('up').onclick=()=>$('backupFile').click();\n$('backupFile').onchange=async e=>{\n  const f=e.target.files[0];if(!f)return;\n  try{\n    const j=JSON.parse(await f.text());\n    const d=j.type==='cricket-team-show'?j.data:j.show, add=(d&&Array.isArray(d.teams)?d.teams:[d]).map(clean);\n    if(!add.length)throw 0;\n    all=all.filter(used);\n    for(const t of add){const i=all.findIndex(x=>x.id===t.id);if(i<0)all.push(t);else all[i]=t}\n    data=all.find(x=>x.id===add[0].id);\n    $('logo').value='';$('msg').textContent='Backup eka damma ('+add.length+' team).';\n    save();header();buildForm();\n  }catch(err){$('msg').textContent='Me file eka kiyawanna ba. Team backup .json file eka select karanna.'}\n  e.target.value='';\n};\n\nlet cur=0,playing=true,elapsed=0,last=0,timer=null;\nconst badges=i=>(data.captain===i?'<span class=\"badge\">CAPTAIN<\/span>':'')+(data.wk===i?'<span class=\"badge\">WK<\/span>':'');\nfunction render(){\n  const p=data.players[cur],h=$('hero');\n  h.innerHTML=`${photo(cur)}<h2>${cur+1}. ${esc(nameOf(cur))}<\/h2><div>${badges(cur)}<\/div>\n    <p>Age: <b>${esc(p.age||'-')}<\/b><\/p><p>Batting: <b>${esc(p.bat)}<\/b><\/p><p>Bowling: <b>${esc(p.bowl)}<\/b><\/p>`;\n  h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');\n  [['prev',(cur+10)%11,'PREVIOUS'],['next',(cur+1)%11,'NEXT']].forEach(([id,i,label])=>{\n    $(id).innerHTML=`<small>${label}<\/small>${photo(i)}<div>${i+1}. ${esc(nameOf(i))}<\/div>`;\n  });\n  [...$('list').children].forEach((li,i)=>li.classList.toggle('on',i===cur));\n}\nfunction go(i){cur=(i+11)%11;elapsed=0;$('fill').style.width='0';render()}\nfunction tick(){\n  const now=Date.now();\n  if(playing){\n    elapsed+=now-last;\n    if(elapsed>=DURATION)go(cur+1);\n    $('fill').style.width=(elapsed/DURATION*100)+'%';\n  }\n  last=now;\n}\nfunction setPlay(v){playing=v;$('bPlay').textContent=v?'⏸ Pause':'▶ Play'}\nfunction startShow(){\n  if(data.captain<0||data.wk<0){$('msg').textContent='Captain saha WK select karanna.';return}\n  $('sideName').textContent=data.team||'My Cricket Team';\n  $('list').innerHTML=data.players.map((p,i)=>\n    `<li>${i+1}. ${esc(nameOf(i))}${data.captain===i?' (C)':''}${data.wk===i?' (WK)':''}<\/li>`).join('');\n  [...$('list').children].forEach((li,i)=>li.onclick=()=>go(i));\n  $('setup').style.display='none';$('show').style.display='block';window.scrollTo(0,0);\n  setPlay(true);go(0);last=Date.now();clearInterval(timer);timer=setInterval(tick,50);\n}\n$('start').onclick=startShow;\n$('bPrev').onclick=$('prev').onclick=()=>go(cur-1);\n$('bNext').onclick=$('next').onclick=()=>go(cur+1);\n$('bPlay').onclick=()=>setPlay(!playing);\n$('bFull').onclick=()=>{\n  if(document.fullscreenElement)document.exitFullscreen();\n  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();\n};\n$('bBack').onclick=()=>{clearInterval(timer);$('show').style.display='none';$('setup').style.display='block'};\ndocument.addEventListener('keydown',e=>{\n  if($('show').style.display!=='block')return;\n  if(e.key==='ArrowRight')go(cur+1);\n  if(e.key==='ArrowLeft')go(cur-1);\n  if(e.key===' '){e.preventDefault();if(document.activeElement)document.activeElement.blur();setPlay(!playing)}\n});\nheader();buildForm();\n/* Same theme as the scorer: picking one here changes it there too. */\nif(host){\n  const bar=$('themeBar'),draw=()=>{const now=host.themeNow();bar.innerHTML=host.themeList().map(([k,n,a,b])=>`<button data-t=\"${k}\" aria-pressed=\"${k===now}\"><i style=\"background:linear-gradient(135deg,${a} 50%,${b} 50%)\"><\/i>${esc(n)}<\/button>`).join('')};\n  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;host.applyTheme(b.dataset.t);document.documentElement.style.cssText=host.showVars();draw()};\n  draw();\n}else $('themeBar').hidden=true;\n<\/script>\n<\/body>\n<\/html>\n";
 </script>
 <script>
 const OLD="cricket-scorer-v1";
-let T=null, tab="matches", confirmDraw=false, tours=[], S=null, ex="", wicketOpen=false, confirmDel=null, matches=[], DB=null, warn="";
+/* Five cricket themes: [name, dark, scorer colors, Team Show colors] */
+const THEMES={
+ pitch:["Pitch",0,"#f1f5f0 #fff #14231a #5d6e62 #d3ded4 #0f3d2a #f3f8f2 #166b45 #fff #b4620a #b3261e","#0b2a1c #0f3d2a #14503a #2f7a58 #1b6a48 #166b45 #f5c542"],
+ night:["Night",1,"#0d1410 #161f19 #e8f0e9 #97a99c #2b3a30 #143f2d #f3f8f2 #4cc28a #06170e #f0a444 #ff7b72","#050c08 #0e2a1d #13261c #2b4a39 #1f5a3f #174a33 #f0c14a"],
+ blue:["Blue",0,"#eef4fb #fff #0f2036 #566a85 #cfdcec #0b3a8a #f2f7ff #1456c8 #fff #b4620a #b3261e","#07182e #0b3a8a #0f2b4f #2b4d78 #1d4a82 #174377 #f5c542"],
+ red:["Red ball",0,"#fbf1ee #fff #2a1512 #7a5d58 #ecd3cd #7a1414 #fff3f0 #b3261e #fff #8a5200 #5a0d0d","#2a0a0a #7a1414 #4a1111 #8c3a3a #a02020 #6b1212 #ffd166"],
+ lanka:["Lanka",0,"#faf3e6 #fffaf0 #2b1218 #7a5a5f #ead9c2 #8d153a #fff4d6 #8d153a #fff #8a5200 #b3261e","#3a0a1a #8d153a #5a1027 #a8456a #a31c47 #7a1033 #ffbe29"]
+};
+const TK="bg card fg mute line board boardfg accent on six out".split(" "), SK="sbg shead scard sline sbtn shero shi".split(" ");
+let THEME="pitch";
+try{const t=localStorage.getItem("cricketTheme");THEME=THEMES[t]?t:matchMedia("(prefers-color-scheme:dark)").matches?"night":"pitch"}catch(e){}
+function applyTheme(t){
+  THEME=t;const th=THEMES[t],r=document.documentElement,v=th[2].split(" ");
+  TK.forEach((k,i)=>r.style.setProperty("--"+k,v[i]));r.style.colorScheme=th[1]?"dark":"light";
+  try{localStorage.setItem("cricketTheme",t)}catch(e){}
+  document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+}
+document.getElementById("themes").innerHTML=Object.entries(THEMES).map(([k,v])=>{const c=v[2].split(" ");return `<button data-t="${k}" aria-pressed="false" aria-label="${v[0]} theme"><i style="background:linear-gradient(135deg,${c[5]} 50%,${c[7]} 50%)"></i>${v[0]}</button>`}).join("");
+applyTheme(THEME);
+/* Used by Team Show so it wears the same theme. */
+function showVars(){const v=THEMES[THEME][2].split(" ");return TK.map((k,i)=>`--${k}:${v[i]}`).join(";")+";color-scheme:"+(THEMES[THEME][1]?"dark":"light")}
+const themeNow=()=>THEME, themeList=()=>Object.entries(THEMES).map(([k,v])=>{const c=v[2].split(" ");return [k,v[0],c[5],c[7]]});
+let T=null, tab="matches", confirmDraw=false, tours=[], S=null, ex="", wicketOpen=false, confirmDel=null, matches=[], DB=null, warn="", editIdx=-1, xf="";
 /* Local database: one IndexedDB record per match. */
 const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const store=(mode,name="matches")=>DB.transaction(name,mode).objectStore(name);
@@ -153,15 +185,17 @@ const overs=b=>Math.floor(b/bpo())+"."+(b%bpo());
 
 /* Everything is recomputed from the event list, so Undo just drops the last event. */
 function calc(events,target){
-  const r={runs:0,wk:0,balls:0,extras:0,bat:[],bowl:{},over:[],striker:null,non:null,bowler:null,lastBowler:null,done:false};
+  const r={runs:0,wk:0,balls:0,extras:0,bat:[],bowl:{},over:[],striker:null,non:null,bowler:null,lastBowler:null,done:false,ov:[],pr:0,pb:0,parts:[],free:false};
   const addBat=n=>r.bat.push({name:n,r:0,b:0,f:0,s:0,out:""})-1;
   for(const e of events){
     if(e.t==="open"){r.striker=addBat(e.a);r.non=addBat(e.b);continue}
-    if(e.t==="bat"){const i=addBat(e.name);if(r.striker===null)r.striker=i;else r.non=i;continue}
+    if(e.t==="bat"){let i=r.bat.findIndex(b=>b.name===e.name&&b.out==="Retired");if(i<0)i=addBat(e.name);else r.bat[i].out="";if(r.striker===null)r.striker=i;else r.non=i;continue}
     if(e.t==="bowler"){r.bowler=e.name;r.bowl[e.name]??={balls:0,r:0,w:0};r.over=[];continue}
+    if(e.t==="ret"){const i=e.end==="non"?r.non:r.striker;r.bat[i].out="Retired";if(e.end==="non")r.non=null;else r.striker=null;continue}
+    if(e.t==="pen"){r.runs+=e.r;r.extras+=e.r;continue}
     const s=r.bat[r.striker], bw=r.bowl[r.bowler], legal=e.x!=="wd"&&e.x!=="nb";
     const pen=legal?0:1, total=pen+e.r;
-    r.runs+=total;
+    r.runs+=total;const oi=Math.floor(r.balls/bpo());(r.ov[oi]??=[0,0])[0]+=total;r.pr+=total;if(e.x!=="wd")r.pb++;
     if(e.x!=="wd")s.b++;
     if(e.x===""||e.x==="nb"){s.r+=e.r;if(e.r===4)s.f++;if(e.r===6)s.s++}
     r.extras+=pen+(e.x==="wd"||e.x==="b"||e.x==="lb"?e.r:0);
@@ -171,7 +205,7 @@ function calc(events,target){
     const outIdx=e.w?(e.w.end==="non"?r.non:r.striker):null;
     if(e.r%2===1)[r.striker,r.non]=[r.non,r.striker];
     if(e.w){
-      r.wk++;
+      r.wk++;r.ov[oi][1]++;r.parts.push([r.pr,r.pb]);r.pr=0;r.pb=0;
       const how=e.w.how;
       r.bat[outIdx].out=how==="Run out"?how:how+" b "+r.bowler;
       if(how!=="Run out")bw.w++;
@@ -182,13 +216,14 @@ function calc(events,target){
     }
     r.over.push(tag);
     if(legal&&r.balls%bpo()===0){[r.striker,r.non]=[r.non,r.striker];r.lastBowler=r.bowler;r.bowler=null}
+    if(e.x==="nb")r.free=true;else if(legal)r.free=false;
   }
   r.done=r.wk>=S.players-1||r.balls>=S.overs*bpo()||(target!=null&&r.runs>=target);
   return r;
 }
 const first=()=>calc(S.inn[0]);
 const current=()=>calc(S.inn[S.cur],S.cur?first().runs+1:null);
-const push=e=>{S.inn[S.cur].push(e);ex="";wicketOpen=false;save();render()};
+const push=e=>{S.inn[S.cur].push(e);ex="";xf="";editIdx=-1;wicketOpen=false;save();render()};
 
 function card(r,name){
   const bats=r.bat.map((b,i)=>`<tr><td>${esc(b.name)}${i===r.striker?" *":""}<br><small>${esc(b.out||"not out")}</small></td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f}</td><td>${b.s}</td><td>${b.b?(b.r*100/b.b).toFixed(1):"-"}</td></tr>`).join("");
@@ -215,11 +250,12 @@ function reportPages(){
   const row=(cells,xs,bold)=>{need(46);cells.forEach((v,i)=>text(String(v),xs[i],y,24,bold,"#14231a",i?"right":"left",i?undefined:600));g.fillStyle="#d3ded4";g.fillRect(M,y+14,W-2*M,2);y+=46};
   page();
   const a=first(), b=S.cur?calc(S.inn[1],a.runs+1):null;
-  line(`${S.tour} - Match ${S.no}`,40,true);
+  line(`${S.tour} - Match ${S.no}${S.super?" - Super over":""}`,40,true);
   line(`${S.teams[0]} vs ${S.teams[1]} (${S.overs} overs)`,32,true);
   let res="Match in progress";
   if(b&&b.done)res=b.runs>a.runs?`${S.teams[1]} won by ${S.players-1-b.wk} wicket(s)`:b.runs<a.runs?`${S.teams[0]} won by ${a.runs-b.runs} run(s)`:"Match tied";
   line(res,30,false);
+  if(S.mom)line("Man of the match: "+S.mom,30,true);
   [a,b].forEach((r,i)=>{
     if(!r)return;
     y+=24;need(200);
@@ -231,7 +267,22 @@ function reportPages(){
     const wx=[M,820,930,1040,1160];
     need(140);row(["Bowler","O","R","W","Econ"],wx,true);
     for(const [n,p] of Object.entries(r.bowl))row([n,overs(p.balls),p.r,p.w,p.balls?(p.r*bpo()/p.balls).toFixed(1):"-"],wx);
+    if(!r.ov.length)return;
+    y+=10;line("Over by over (runs / wickets)",26,true);
+    for(let k=0;k<r.ov.length;k+=8)line(r.ov.slice(k,k+8).map((o,j)=>`${k+j+1}: ${o[0]}${o[1]?"/"+o[1]+"W":""}`).join("    "),22,false);
+    const ps=[...r.parts.map(p=>`${p[0]} (${p[1]})`),`${r.pr} (${r.pb})*`];
+    line("Partnerships, runs (balls)",26,true);
+    for(let k=0;k<ps.length;k+=5)line(ps.slice(k,k+5).join("    "),22,false);
+    line("Runs per over",26,true);need(200);
+    const n=r.ov.length,mx=Math.max(6,...r.ov.map(o=>o[0])),bw=Math.min(50,(W-2*M)/n-6);
+    r.ov.forEach((o,k)=>{const h=o[0]/mx*120,x=M+k*(bw+6);g.fillStyle=i?"#b4620a":"#166b45";g.fillRect(x,y+140-h,bw,h);text(String(o[0]),x+bw/2,y+135-h,18,false,"#14231a","center");text(String(k+1),x+bw/2,y+168,16,false,"#5d6e62","center");if(o[1]){g.fillStyle="#b3261e";g.beginPath();g.arc(x+bw/2,y+140-h-30,7,0,7);g.fill()}});
+    y+=190;
   });
+  for(const m of matches.filter(m=>m.super&&m.super===(S.super||S.id)&&m.id!==S.id).sort((p,q)=>p.date-q.date)){
+    const keep=S;S=m;const x=calc(m.inn[0]),z=m.cur?calc(m.inn[1],x.runs+1):null;S=keep;
+    const w=winner(m);
+    line(`Super over: ${m.teams[0]} ${x.runs}/${x.wk}`+(z?`, ${m.teams[1]} ${z.runs}/${z.wk}`:"")+(w&&w!=="tie"?` - ${w} won`:w==="tie"?" - tied":""),30,true);
+  }
   return pages;
 }
 /* Minimal PDF writer: each page is one JPEG on A4, so it works offline. */
@@ -271,13 +322,15 @@ async function offer(filename,make){
 }
 /* Team Show runs in its own frame so its styles and ids stay separate from the scorer. */
 const SHOW_KEY="cricketTeamShow";
+/* Team Show keeps a list of teams; a single team from an older backup is wrapped into a list. */
+const showList=d=>{const l=d&&Array.isArray(d.teams)?d.teams:d&&Array.isArray(d.players)?[d]:null;return l&&l.length&&l.every(t=>t&&Array.isArray(t.players)&&t.players.length===11)?l:null};
 function showData(){
-  try{const d=JSON.parse(localStorage.getItem(SHOW_KEY));return d&&Array.isArray(d.players)&&d.players.length===11?d:null}catch(e){return null}
+  try{const d=JSON.parse(localStorage.getItem(SHOW_KEY)),l=showList(d);return l?{teams:l,sel:d.sel,updated:d.updated||0}:null}catch(e){return null}
 }
-const showUsed=d=>!!d&&!!(d.team||d.logo||d.players.some(p=>p.name||p.photo||p.age));
+const showUsed=d=>!!d&&d.teams.some(t=>t.team||t.logo||t.players.some(p=>p.name||p.photo||p.age));
 function openShow(){
   const f=document.createElement("iframe");
-  f.id="showFrame";f.title="Team Show";f.allow="fullscreen";f.srcdoc=SHOW_HTML;
+  f.id="showFrame";f.title="Team Show";f.allow="fullscreen";f.srcdoc=SHOW_HTML.replace("</head>",()=>`<style>:root{${showVars()}}</style></head>`);
   f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:10;background:#07182e";
   document.body.style.overflow="hidden";document.body.append(f);
 }
@@ -286,10 +339,10 @@ function closeShow(){
 }
 /* Returns true when the team in the file was saved. */
 function restoreShow(d,force){
-  if(!d||!Array.isArray(d.players)||d.players.length!==11)return false;
+  const l=showList(d);if(!l)return false;
   const now=showData();
   if(!force&&showUsed(now)&&(now.updated||0)>=(d.updated||0))return false;
-  localStorage.setItem(SHOW_KEY,JSON.stringify(d));return true;
+  localStorage.setItem(SHOW_KEY,JSON.stringify({teams:l,sel:d.sel,updated:d.updated||Date.now()}));return true;
 }
 const downloadPdf=()=>offer(`match-${S.no}-report.pdf`,()=>makePdf(reportPages()));
 const backup=()=>offer("cricket-backup.json",()=>new Blob([JSON.stringify({tours,matches,show:showData()??undefined})],{type:"application/json"}));
@@ -303,10 +356,10 @@ function cleanTour(t){
 }
 function clean(m){
   const str=v=>String(v??"").slice(0,48), num=v=>Number(v)||0;
-  const ev=e=>e.t==="open"?{t:"open",a:str(e.a),b:str(e.b)}:e.t==="bat"||e.t==="bowler"?{t:e.t,name:str(e.name)}:
+  const ev=e=>e.t==="open"?{t:"open",a:str(e.a),b:str(e.b)}:e.t==="ret"?{t:"ret",end:e.end==="non"?"non":"str"}:e.t==="pen"?{t:"pen",r:num(e.r)}:e.t==="bat"||e.t==="bowler"?{t:e.t,name:str(e.name)}:
     {t:"ball",x:["wd","nb","b","lb"].includes(e.x)?e.x:"",r:num(e.r),...(e.w?{w:{how:str(e.w.how),end:e.w.end==="non"?"non":"str"}}:{})};
   if(!m.id||!Array.isArray(m.inn))throw new Error("bad file");
-  return {id:str(m.id),tourId:str(m.tourId),date:num(m.date),updated:num(m.updated),tour:str(m.tour),no:num(m.no),teams:[str(m.teams[0]),str(m.teams[1])],overs:num(m.overs),bpo:Math.min(6,Math.max(1,Math.round(num(m.bpo))||6)),players:num(m.players),cur:m.cur?1:0,inn:[m.inn[0].map(ev),m.inn[1].map(ev)]};
+  return {id:str(m.id),tourId:str(m.tourId),date:num(m.date),updated:num(m.updated),tour:str(m.tour),no:num(m.no),teams:[str(m.teams[0]),str(m.teams[1])],overs:num(m.overs),bpo:Math.min(6,Math.max(1,Math.round(num(m.bpo))||6)),players:num(m.players),cur:m.cur?1:0,...(m.super?{super:str(m.super)}:{}),...(m.mom?{mom:str(m.mom)}:{}),inn:[m.inn[0].map(ev),m.inn[1].map(ev)]};
 }
 
 /* One-line score for the match list. calc() reads overs and players from S. */
@@ -379,6 +432,124 @@ function fixtures(t){
 }
 const label=g=>`${g.al??g.a} vs ${g.bl??g.b}`;
 
+/* Points table: win 2, tie 1. An all-out innings counts the full quota of overs for run rate. */
+function standings(t){
+  const rows={}, row=n=>rows[n]??={t:n,p:0,w:0,l:0,tie:0,pts:0,rf:0,of:0,ra:0,oa:0};
+  const mine=matches.filter(m=>m.tourId===t.id), supers=mine.filter(m=>m.super);
+  for(const m of mine.filter(m=>!m.super)){
+    const keep=S;S=m;const a=calc(m.inn[0]), b=m.cur?calc(m.inn[1],a.runs+1):null;S=keep;
+    if(!b||!b.done)continue;
+    const bp=m.bpo||6, oa=a.wk>=m.players-1?m.overs:a.balls/bp, ob=b.wk>=m.players-1?m.overs:b.balls/bp;
+    const x=row(m.teams[0]), y=row(m.teams[1]);
+    x.rf+=a.runs;x.of+=oa;x.ra+=b.runs;x.oa+=ob;y.rf+=b.runs;y.of+=ob;y.ra+=a.runs;y.oa+=oa;
+    let w=b.runs>a.runs?m.teams[1]:b.runs<a.runs?m.teams[0]:"tie";
+    if(w==="tie"){const so=supers.filter(s=>s.super===m.id).sort((p,q)=>q.date-p.date)[0], sw=so&&winner(so);if(sw&&sw!=="tie")w=sw}
+    x.p++;y.p++;
+    if(w==="tie"){x.tie++;y.tie++;x.pts++;y.pts++}
+    else{const win=w===m.teams[0]?x:y, lose=win===x?y:x;win.w++;win.pts+=2;lose.l++}
+  }
+  return Object.values(rows).map(x=>({...x,nrr:(x.of?x.rf/x.of:0)-(x.oa?x.ra/x.oa:0)})).sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr);
+}
+function playerStats(t){
+  const bt={}, bw={};
+  for(const m of matches.filter(m=>m.tourId===t.id&&!m.super)){
+    const keep=S;S=m;const a=calc(m.inn[0]), b=m.cur?calc(m.inn[1],a.runs+1):null;S=keep;
+    [a,b].forEach((r,i)=>{if(!r)return;
+      for(const p of r.bat){const o=bt[p.name.trim().toLowerCase()+"|"+m.teams[i]]??={n:p.name,t:m.teams[i],r:0,b:0,f:0,s:0};o.r+=p.r;o.b+=p.b;o.f+=p.f;o.s+=p.s}
+      for(const [n,p] of Object.entries(r.bowl)){const o=bw[n.trim().toLowerCase()+"|"+m.teams[1-i]]??={n,t:m.teams[1-i],w:0,r:0,b:0};o.w+=p.w;o.r+=p.r;o.b+=p.balls}
+    });
+  }
+  return [Object.values(bt).sort((x,y)=>y.r-x.r),Object.values(bw).sort((x,y)=>y.w-x.w||x.r-y.r)];
+}
+function overCard(r,name){
+  if(!r.ov.length)return "";
+  const chips=r.ov.map((o,i)=>`<i>${i+1}: ${o[0]}${o[1]?` · ${o[1]}W`:""}</i>`).join("");
+  const ps=[...r.parts.map(p=>`${p[0]} (${p[1]})`),`<b>${r.pr} (${r.pb})</b>`].join(" · ");
+  return `<section class="card"><h2>${esc(name)} · Over by over</h2><div class="balls">${chips}</div><small>Partnerships (runs / balls): ${ps}</small></section>`;
+}
+function graph(rs){
+  const n=Math.max(1,...rs.map(r=>r.ov.length)), m=Math.max(6,...rs.flatMap(r=>r.ov.map(o=>o[0])));
+  const W=320,H=150,sl=(W-20)/n,bw=Math.min(16,sl/rs.length-2);let g="";
+  for(let i=0;i<n;i++)g+=`<text x="${(10+i*sl+sl/2).toFixed(1)}" y="${H-4}" font-size="10" text-anchor="middle" style="fill:var(--mute)">${i+1}</text>`;
+  rs.forEach((r,k)=>r.ov.forEach((o,i)=>{
+    const h=o[0]/m*(H-40), x=10+i*sl+(sl-bw*rs.length-(rs.length-1))/2+k*(bw+1), y=H-18-h, cx=(x+bw/2).toFixed(1);
+    g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:var(${k?"--six":"--accent"})"/><text x="${cx}" y="${(y-3).toFixed(1)}" font-size="9" text-anchor="middle" style="fill:var(--fg)">${o[0]}</text>`+(o[1]?`<circle cx="${cx}" cy="${(y-14).toFixed(1)}" r="3.5" style="fill:var(--out)"/>`:"");
+  }));
+  return `<section class="card"><h2>Over එකකට runs</h2><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Over එකකට runs graph" style="width:100%">${g}</svg><small><b style="color:var(--accent)">■</b> ${esc(S.teams[0])}${rs.length>1?` &nbsp;<b style="color:var(--six)">■</b> ${esc(S.teams[1])}`:""} &nbsp;<b style="color:var(--out)">●</b> wicket</small></section>`;
+}
+/* A wrongly scored ball can be fixed in place; wide/no ball and normal/bye/leg bye stay in their own group so over counts do not shift. */
+function ballsCard(){
+  const ev=S.inn[S.cur], items=[];
+  ev.forEach((e,i)=>{if(e.t==="ball")items.push(`<button data-a="eb" data-id="${i}" aria-pressed="${editIdx===i}" style="min-height:36px;min-width:44px;padding:0 8px;font-size:15px">${e.x?e.x.toUpperCase():""}${e.r}${e.w?"W":""}</button>`)});
+  if(!items.length)return "";
+  let f="";
+  const e=ev[editIdx];
+  if(e&&e.t==="ball"){
+    const opts=e.x==="wd"||e.x==="nb"?[["wd","Wide"],["nb","No ball"]]:[["n","Normal"],["b","Bye"],["lb","Leg bye"]];
+    f=form("editball",select("ex2","Ball type",opts,e.x||"n")+field("er2","Runs",e.r,'type="number" min="0" max="6"'),"Ball එක update කරන්න");
+  }
+  return `<section class="card"><h2>Ball edit කරන්න</h2><small>වැරදුණු ball එක ඔබන්න.</small><div class="balls">${items.join("")}</div>${f}</section>`;
+}
+function startSuper(){
+  S={id:newId(),tourId:S.tourId,date:Date.now(),tour:S.tour,no:S.no,teams:[S.teams[1],S.teams[0]],overs:1,bpo:S.bpo||6,players:3,cur:0,inn:[[],[]],super:S.super||S.id};
+  ex="";wicketOpen=false;save();render();scrollTo(0,0);
+}
+function resultImage(){
+  const css=getComputedStyle(document.documentElement), c=n=>css.getPropertyValue(n).trim();
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const g=cv.getContext("2d"), tx=(t,x,y,s,b,col,al="center")=>{g.font=`${b?700:400} ${s}px Barlow,"Noto Sans Sinhala",sans-serif`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y,W-120)};
+  const a=first(), b=S.cur?calc(S.inn[1],a.runs+1):null;
+  const res=!b||!b.done?"Match in progress":b.runs>a.runs?`${S.teams[1]} won by ${S.players-1-b.wk} wicket(s)`:b.runs<a.runs?`${S.teams[0]} won by ${a.runs-b.runs} run(s)`:"Match tied";
+  g.fillStyle=c("--board");g.fillRect(0,0,W,H);
+  tx("CRICKET SCORER",W/2,110,34,true,c("--six"));
+  tx(`${S.tour} · Match ${S.no}${S.super?" · Super over":""}`,W/2,180,42,true,c("--boardfg"));
+  tx(res,W/2,290,62,true,c("--boardfg"));
+  if(S.mom)tx(`⭐ Man of the match: ${S.mom}`,W/2,345,38,true,c("--six"));
+  let y=380;
+  [a,b].forEach((r,i)=>{
+    if(!r)return;
+    g.fillStyle=c("--card");g.beginPath();(g.roundRect||g.rect).call(g,50,y,W-100,420,28);g.fill();
+    tx(S.teams[i],90,y+80,46,true,c("--fg"),"left");
+    tx(`${r.runs}/${r.wk}`,W-90,y+88,80,true,c("--accent"),"right");
+    tx(`${overs(r.balls)} overs · CRR ${r.balls?(r.runs*bpo()/r.balls).toFixed(2):"0.00"}`,90,y+145,30,false,c("--mute"),"left");
+    [...r.bat].sort((p,q)=>q.r-p.r).slice(0,3).forEach((p,k)=>tx(`🏏 ${p.name} ${p.r} (${p.b})`,90,y+230+k*56,36,k===0,c("--fg"),"left"));
+    Object.entries(r.bowl).sort((p,q)=>q[1].w-p[1].w||p[1].r-q[1].r).slice(0,3).forEach(([n,p],k)=>tx(`🎯 ${n} ${p.w}/${p.r}`,W/2+20,y+230+k*56,36,k===0,c("--fg"),"left"));
+    y+=450;
+  });
+  return cv;
+}
+async function shareImg(cv,fn,ttl){
+  try{await document.fonts.ready}catch(e){}
+  const blob=await new Promise(ok=>(cv||resultImage()).toBlob(ok,"image/png")), name=fn||`match-${S.no}-result.png`;
+  try{
+    const f=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:ttl||`${S.teams[0]} vs ${S.teams[1]}`});note="Share කළා.";render();return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  offer(name,()=>blob);
+}
+
+/* Optional: if a Team Show team has the same name as the match team, its players are offered as suggestions. Typing any name still works. */
+const squad=team=>{const t=showData()?.teams.find(t=>t.team.trim().toLowerCase()===String(team).trim().toLowerCase());return t?t.players.map(p=>p.name.trim()).filter(Boolean):[]};
+const pickList=(id,list)=>list.length?`<datalist id="${id}">${list.map(n=>`<option value="${esc(n)}">`).join("")}</datalist><small>Team Show players ලැයිස්තුවෙන් තෝරන්න පුළුවන්. නැත්නම් නම type කරන්න.</small>`:"";
+const LIST=id=>`type="text" maxlength="24" list="${id}"`;
+
+function tableImage(){
+  const css=getComputedStyle(document.documentElement), c=n=>css.getPropertyValue(n).trim(), rows=standings(T);
+  const W=1080,rh=80,H=420+rows.length*rh,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const g=cv.getContext("2d"), tx=(t,x,y,s,b,col,al="left",mx)=>{g.font=`${b?700:400} ${s}px Barlow,"Noto Sans Sinhala",sans-serif`;g.fillStyle=col;g.textAlign=al;g.fillText(String(t),x,y,mx)};
+  g.fillStyle=c("--board");g.fillRect(0,0,W,H);
+  tx(T.name,W/2,110,60,true,c("--boardfg"),"center",W-120);tx("POINTS TABLE",W/2,170,32,true,c("--six"),"center");
+  g.fillStyle=c("--card");g.beginPath();(g.roundRect||g.rect).call(g,40,215,W-80,rows.length*rh+110,28);g.fill();
+  const X=[560,640,720,800,900,1030];
+  ["P","W","L","T","Pts","NRR"].forEach((h,i)=>tx(h,X[i],285,30,false,c("--mute"),"right"));
+  tx("Team",70,285,30,false,c("--mute"));
+  rows.forEach((x,k)=>{const y=370+k*rh;
+    tx(x.t,70,y,40,true,c("--fg"),"left",440);
+    [x.p,x.w,x.l,x.tie,x.pts,(x.nrr>0?"+":"")+x.nrr.toFixed(3)].forEach((v,i)=>tx(v,X[i],y,38,i===4,i===4?c("--accent"):c("--fg"),"right"))});
+  tx("Win 2 · Tie 1",W/2,H-50,28,false,c("--boardfg"),"center");
+  return cv;
+}
+
 function render(){
   const app=document.getElementById("app");
   document.querySelector("main").classList.toggle("scoring",!!S);
@@ -393,10 +564,13 @@ function render(){
     const list=(title,items,empty)=>`<section class="card"><h2>${title} (${items.length})</h2>${items.join("")||`<small>${empty}</small>`}</section>`;
     const status=note?`<small role="status">${note}</small>`:"";
     if(!T){
-      app.innerHTML=alertHtml+`<button class="primary" data-a="show">🏏 Team Show</button>`+
+      const live=[...matches].filter(m=>winner(m)===null).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+      const scoreCard=`<section class="card hl"><h2>🏏 Score දාන්න</h2>`+(live?`<div><b>තරග ${live.no}: ${esc(live.teams[0])} vs ${esc(live.teams[1])}</b><br><small>${esc(live.tour)} · ${summary(live)}</small></div><button class="primary" data-a="open" data-id="${esc(live.id)}">දිගටම score කරන්න</button>`:`<small>පහළින් තරගාවලියක් Open කරලා match එකක් පටන් ගන්න.</small>`)+`</section>`;
+      const nTeams=showData()?.teams.length||0;
+      app.innerHTML=alertHtml+scoreCard+
         list("තරගාවලි",[...tours].sort((a,b)=>b.date-a.date).map(t=>item(esc(t.name),`Matches ${matches.filter(m=>m.tourId===t.id).length}`,"topen","tdel",t.id)),"තවම තරගාවලියක් නැහැ.")+
         form("newtour","<h2>අලුත් තරගාවලියක්</h2>"+field("tn","තරගාවලියේ නම",val("tn",""),'type="text" maxlength="48"'),"තරගාවලිය හදන්න")+
-        `<div class="two"><button data-a="backup" ${tours.length||showUsed(showData())?"":"disabled"}>Backup ගන්න</button><button data-a="restore">Backup දාන්න</button></div><input type="file" id="file" accept=".json,application/json" hidden>${status}`;
+        `<div class="two"><button data-a="backup" ${tours.length||showUsed(showData())?"":"disabled"}>Backup ගන්න</button><button data-a="restore">Backup දාන්න</button></div><input type="file" id="file" accept=".json,application/json" hidden>${status}<button data-a="show">🏏 Team Show${nTeams>1?` (${nTeams} teams)`:""}</button>`;
       return;
     }
     const mine=matches.filter(m=>m.tourId===T.id).sort((a,b)=>b.no-a.no||b.date-a.date), last=mine[0];
@@ -408,7 +582,7 @@ function render(){
     const count=Math.max(50,games.length,last?last.no+1:1);
     const numbers=Array.from({length:count},(_,k)=>[k+1,`තරග ${k+1}${games[k]?`: ${label(games[k])}`:""}${(ko&&games[k]?games[k].match:played.has(k+1))?" ✓":""}`]);
     const opts=teams.map(t=>[t,t]);
-    const tabs=`<div class="three">${[["matches","Matches"],["teams",`Teams (${teams.length})`],["draw","Match draw"]].map(([k,l])=>`<button data-a="tab" data-id="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>`;
+    const tabs=`<div class="three">${[["matches","Matches"],["teams",`Teams (${teams.length})`],["draw","Match draw"],["table","Table"],["stats","Stats"]].map(([k,l])=>`<button data-a="tab" data-id="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</div>`;
     let body;
     if(tab==="teams"){
       body=form("newteam",field("tm","Team එකේ නම","",'type="text" maxlength="24"'),"Team එක add කරන්න")+
@@ -433,19 +607,27 @@ function render(){
         const champ=ko&&games[games.length-1]?.won;
         body+=`${stale?`<small role="alert">Team list එක වෙනස් වෙලා. ආයෙ draw කරන්න.</small>`:""}${champ?`<section class="card champ"><small>තරගාවලියේ ශූරයෝ</small><h2>🏆 ${esc(champ)}</h2></section>`:""}<section class="card"><h2>${ko?"Knockout":"League"} draw</h2>${games.map(row).join("")}${draw.byes.length?`<small>Bye (කෙලින්ම ඊළඟ වටයට): ${draw.byes.map(esc).join(", ")}</small>`:""}</section>`;
       }
+    }else if(tab==="table"){
+      const rows=standings(T);
+      body=`<section class="card"><h2>Points table</h2>`+(rows.length?`<div class="scroll"><table><tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>Pts</th><th>NRR</th></tr>${rows.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.l}</td><td>${x.tie}</td><td><b>${x.pts}</b></td><td>${x.nrr>0?"+":""}${x.nrr.toFixed(3)}</td></tr>`).join("")}</table></div>${rows.length?`<button class="primary" data-a="timg">📤 Table image share කරන්න</button>`:""}<small>Win 2, Tie 1. ඉවර වුණු matches විතරයි ගණන් ගන්නේ.</small>`:`<small>තවම ඉවර වුණු match එකක් නැහැ.</small>`)+`</section>`;
+    }else if(tab==="stats"){
+      const [bt,bw]=playerStats(T), tw=bw.find(p=>p.w);
+      body=bt.length?`<section class="card hl"><small>Top scorer</small><h2>🏏 ${esc(bt[0].n)} (${esc(bt[0].t)}) · ${bt[0].r} runs</h2>${tw?`<small>Top wicket-taker</small><h2>🎯 ${esc(tw.n)} (${esc(tw.t)}) · ${tw.w} wickets</h2>`:""}</section>
+        <section class="card"><h2>Batting</h2><div class="scroll"><table><tr><th>Player</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr>${bt.slice(0,15).map(p=>`<tr><td>${esc(p.n)}<br><small>${esc(p.t)}</small></td><td><b>${p.r}</b></td><td>${p.b}</td><td>${p.f}</td><td>${p.s}</td></tr>`).join("")}</table></div></section>
+        <section class="card"><h2>Bowling</h2><div class="scroll"><table><tr><th>Player</th><th>W</th><th>R</th><th>O</th></tr>${bw.slice(0,15).map(p=>`<tr><td>${esc(p.n)}<br><small>${esc(p.t)}</small></td><td><b>${p.w}</b></td><td>${p.r}</td><td>${overs(p.b)}</td></tr>`).join("")}</table></div></section>`:`<section class="card"><small>තවම stats නැහැ.</small></section>`;
     }else{
       body=(teams.length<2?`<section class="card"><small>Match එකක් දාන්න මුලින් Teams tab එකේ teams 2ක් add කරන්න.</small></section>`:
         form("setup","<h2>අලුත් match එකක්</h2>"+select("mn","කී වෙනි තරගයද",numbers,no)+
           select("ta","මුලින් bat කරන team එක",opts,val("ta",fx?.a??""),"Team එක තෝරන්න")+
           select("tb","අනිත් team එක",opts,val("tb",fx?.b??""),"Team එක තෝරන්න")+
           `<div class="two">${field("ov","Overs",val("ov",last?last.overs:6),'type="number" min="1" max="50"')}${field("pl","Team එකක players",val("pl",last?last.players:11),'type="number" min="2" max="11"')}</div>`+field("bp","Over එකකට balls ගණන",val("bp",last?last.bpo||6:6),'type="number" min="1" max="6"')+`<small>Match එක පටන් ගත්තට පස්සේ මේක වෙනස් කරන්න බැහැ.</small>`,"Match එක පටන් ගන්න"))+
-        list("Matches",mine.map(m=>item(`තරග ${m.no}: ${esc(m.teams[0])} vs ${esc(m.teams[1])}`,`${new Date(m.date).toLocaleDateString("en-GB")} · ${summary(m)}`,"open","del",m.id)),"මේ තරගාවලියේ තවම match නැහැ.");
+        list("Matches",mine.map(m=>item(`තරග ${m.no}: ${esc(m.teams[0])} vs ${esc(m.teams[1])}${m.super?" · Super over":""}`,`${new Date(m.date).toLocaleDateString("en-GB")} · ${summary(m)}`,"open","del",m.id)),"මේ තරගාවලියේ තවම match නැහැ.");
     }
     app.innerHTML=alertHtml+`<button data-a="tours">← තරගාවලි ලැයිස්තුව</button><h2>${esc(T.name)}</h2>`+tabs+body+status;
     return;
   }
   const r=current(), team=S.teams[S.cur], target=S.cur?first().runs+1:null;
-  let h=alertHtml+`<div><b>${esc(S.tour)}</b> · තරග ${S.no}<br><small>${esc(S.teams[0])} vs ${esc(S.teams[1])}</small></div><div class="board"><div>${esc(team)} · innings ${S.cur+1}${bpo()!==6?` · over එකකට balls ${bpo()}`:""}</div><div class="score">${r.runs}/${r.wk}<span>${overs(r.balls)} / ${S.overs} ov</span></div>
+  let h=alertHtml+`<div><b>${esc(S.tour)}</b> · තරග ${S.no}${S.super?" · Super over":""}<br><small>${esc(S.teams[0])} vs ${esc(S.teams[1])}</small></div><div class="board"><div>${esc(team)} · innings ${S.cur+1}${bpo()!==6?` · over එකකට balls ${bpo()}`:""}</div><div class="score">${r.runs}/${r.wk}<span>${overs(r.balls)} / ${S.overs} ov</span></div>
   <div>CRR ${r.balls?(r.runs*bpo()/r.balls).toFixed(2):"0.00"}${target?` · Target ${target}${r.done?"":` · balls ${S.overs*bpo()-r.balls}කින් runs ${target-r.runs}ක් ඕන`}`:""}</div></div>
   <div class="balls" aria-label="මේ over එක">${r.over.map(t=>`<i>${esc(t)}</i>`).join("")}</div>`;
   const events=S.inn[S.cur];
@@ -453,40 +635,93 @@ function render(){
     if(!S.cur)h+=`<section class="card"><h2>Innings එක ඉවරයි. Target ${r.runs+1}</h2><button class="primary" data-a="next">දෙවන innings එක පටන් ගන්න</button></section>`;
     else{
       const a=first().runs, left=S.players-1-r.wk;
+      const mp=[...new Set([...first().bat,...r.bat].map(b=>b.name).concat(Object.keys(first().bowl),Object.keys(r.bowl)))].map(n=>[n,n]);
       const res=r.runs>a?`${esc(S.teams[1])} wickets ${left}කින් දිනුම්`:r.runs<a?`${esc(S.teams[0])} runs ${a-r.runs}කින් දිනුම්`:"Match එක tie";
-      h+=`<section class="card"><h2>${res}</h2>${T?.draw?`<button data-a="todraw">Draw එක බලන්න</button>`:""}</section>`;
+      h+=`<section class="card"><h2>${res}</h2>${select("mom","Man of the match",mp,S.mom||"","තෝරන්න")}${r.runs===a?`<button class="primary" data-a="so">Super over එකක් score කරන්න</button>`:""}${T?.draw?`<button data-a="todraw">Draw එක බලන්න</button>`:""}</section>`;
     }
   }else if(!events.length){
-    h+=form("openers",field("n1","Striker")+field("n2","Non-striker"),"Batters දාන්න");
+    {const sq=squad(team);h+=form("openers",field("n1","Striker","",LIST("dlb"))+field("n2","Non-striker","",LIST("dlb"))+pickList("dlb",sq),"Batters දාන්න")}
   }else if(r.striker===null||r.non===null){
-    h+=form("newbat",field("nb","අලුත් batter"),"Batter දාන්න");
+    {const sq=squad(team).filter(n=>!r.bat.some(b=>b.name===n)), rt=r.bat.filter(b=>b.out==="Retired").map(b=>b.name);h+=form("newbat",field("nb","අලුත් batter","",LIST("dlb"))+pickList("dlb",sq),"Batter දාන්න")+(rt.length?`<section class="card"><small>Retired වුණු අයට ආපහු bat කරන්න පුළුවන්:</small><div class="two">${rt.map(n=>`<button data-a="back" data-team="${esc(n)}">↩ ${esc(n)}</button>`).join("")}</div></section>`:"")}
   }else if(r.bowler===null){
-    h+=form("newbowl",field("bn",r.lastBowler?`ඊළඟ over එකේ bowler (${esc(r.lastBowler)} හැර)`:"Bowler"),"Over එක පටන් ගන්න");
+    h+=form("newbowl",field("bn",r.lastBowler?`ඊළඟ over එකේ bowler (${esc(r.lastBowler)} හැර)`:"Bowler","",LIST("dlw"))+pickList("dlw",squad(S.teams[1-S.cur]).filter(n=>n!==r.lastBowler)),"Over එක පටන් ගන්න");
   }else{
-    h+=`<div><b>${esc(r.bat[r.striker].name)}*</b> ${r.bat[r.striker].r} (${r.bat[r.striker].b}) · ${esc(r.bat[r.non].name)} ${r.bat[r.non].r} (${r.bat[r.non].b})<br><small>Bowler: ${esc(r.bowler)}</small></div>
+    h+=`<div><b>${esc(r.bat[r.striker].name)}*</b> ${r.bat[r.striker].r} (${r.bat[r.striker].b}) · ${esc(r.bat[r.non].name)} ${r.bat[r.non].r} (${r.bat[r.non].b})<br><small>Bowler: ${esc(r.bowler)}${r.free?" · FREE HIT":""}</small></div>
     <div class="keys">${[["wd","Wide"],["nb","No ball"],["b","Bye"],["lb","Leg bye"]].map(([k,l])=>`<button data-x="${k}" aria-pressed="${ex===k}">${l}</button>`).join("")}</div>
     <small>${ex==="wd"?"Wide එකට අමතරව දිව්ව runs ගාණ ඔබන්න (නැත්නම් 0)":ex==="nb"?"Bat එකෙන් ගත්ත runs ගාණ ඔබන්න (නැත්නම් 0)":ex?"දිව්ව runs ගාණ ඔබන්න":"Extra එකක් නම් මුලින් ඒක ඔබලා, පස්සේ runs ඔබන්න"}</small>
-    <div class="keys">${[0,1,2,3,4,5,6].map(n=>`<button data-r="${n}" class="${n===4?"b4":n===6?"b6":""}">${n}</button>`).join("")}<button class="w" data-a="wk">Wicket</button></div>`;
+    <div class="keys hl">${[0,1,2,3,4,5,6].map(n=>`<button data-r="${n}" class="${n===4?"b4":n===6?"b6":""}">${n}</button>`).join("")}<button class="w" data-a="wk">Wicket</button></div>`;
     if(wicketOpen){
-      const hows=ex==="wd"?["Run out","Stumped","Hit wicket"]:ex==="nb"?["Run out"]:ex?["Run out"]:["Bowled","Caught","LBW","Run out","Stumped","Hit wicket"];
+      const hows=r.free?["Run out"]:ex==="wd"?["Run out","Stumped","Hit wicket"]:ex==="nb"?["Run out"]:ex?["Run out"]:["Bowled","Caught","LBW","Run out","Stumped","Hit wicket"];
       h+=form("wicket",`<label>Out වුණ විදිහ<select id="how">${hows.map(x=>`<option>${x}</option>`).join("")}</select></label>
       <label>Out වුණේ (run out නම් විතරක්)<select id="end"><option value="str">${esc(r.bat[r.striker].name)}</option><option value="non">${esc(r.bat[r.non].name)}</option></select></label>
       ${field("wr","සම්පූර්ණ කළ runs (run out නම් විතරක්)",0,'type="number" min="0" max="6"')}`,"Wicket එක දාන්න");
     }
+    h+=`<div class="two"><button data-a="retopen">Retired</button><button data-a="penopen">Penalty runs</button></div>`+(xf==="ret"?form("retform",select("rw","Retire වෙන්නේ",[["str",r.bat[r.striker].name],["non",r.bat[r.non].name]],"str"),"Retired දාන්න"):"")+(xf==="pen"?form("penform",field("pr","Penalty runs (batting team එකට)",5,'type="number" min="1" max="10"'),"Penalty runs දාන්න"):"");
   }
-  h+=`<button class="primary" data-a="pdf" ${S.inn[0].length?"":"disabled"}>PDF report එක download කරන්න</button>${note?`<small role="status">${note}</small>`:""}`;
+  h+=`<button data-a="big">📺 Big screen scoreboard</button><button class="primary" data-a="img" ${S.inn[0].length?"":"disabled"}>📤 Result image එක share කරන්න (WhatsApp)</button><button class="primary" data-a="pdf" ${S.inn[0].length?"":"disabled"}>PDF report එක download කරන්න</button>${note?`<small role="status">${note}</small>`:""}`;
   h+=`<div class="two"><button data-a="undo" ${events.length||S.cur?"":"disabled"}>Undo</button><button data-a="home">Match list එක</button></div>`;
-  const cards=(events.length?card(r,team):"")+(S.cur?card(first(),S.teams[0]):"");
+  const cards=(events.length?card(r,team)+overCard(r,team)+(r.ov.length?graph(S.cur?[first(),r]:[r]):"")+ballsCard():"")+(S.cur?card(first(),S.teams[0]):"");
   app.innerHTML=`<div class="col">${h}</div><div class="col">${cards}</div>`;
 }
 
+/* Big screen: a large live score view for a projector or TV. */
+let big=false;
+function drawBig(){
+  let el=document.getElementById("big");
+  if(!big||!S){big=false;el?.remove();return}
+  if(!el){el=document.createElement("div");el.id="big";document.body.append(el)}
+  const r=current(), tg=S.cur?first().runs+1:0, st=r.striker!==null?r.bat[r.striker]:null, nn=r.non!==null?r.bat[r.non]:null;
+  const res=S.cur&&r.done?(r.runs>=tg?`${S.teams[1]} won by ${S.players-1-r.wk} wicket(s)`:r.runs<tg-1?`${S.teams[0]} won by ${tg-1-r.runs} run(s)`:"Match tied"):"";
+  el.innerHTML=`<button data-a="bigx" aria-label="Close">✕</button><div class="t">${esc(S.tour)} · Match ${S.no}${S.super?" · Super over":""}</div><div class="team">${esc(S.teams[S.cur])}</div><div class="sc">${r.runs}/${r.wk}</div><div class="ov">${overs(r.balls)} / ${S.overs} ov · CRR ${r.balls?(r.runs*bpo()/r.balls).toFixed(2):"0.00"}</div>`
+   +(res?`<div class="tg">${esc(res)}</div>`:tg?`<div class="tg">Target ${tg} · need ${Math.max(0,tg-r.runs)} from ${S.overs*bpo()-r.balls} balls</div>`:"")
+   +(st?`<div class="bt">${esc(st.name)}* ${st.r} (${st.b})${nn?` &nbsp;·&nbsp; ${esc(nn.name)} ${nn.r} (${nn.b})`:""}</div>`:"")
+   +(r.bowler?`<div class="bt">Bowler: ${esc(r.bowler)}${r.free?" · FREE HIT":""}</div>`:"")
+   +`<div class="balls">${r.over.map(t=>`<i>${esc(t)}</i>`).join("")}</div>`;
+}
+/* Language: the screens are written in Sinhala; English swaps the known phrases after each draw. */
+const LANGKEY="cricketLang";let LANG="si";try{LANG=localStorage.getItem(LANGKEY)==="en"?"en":"si"}catch(e){}
+const DICT=[
+["තවම තරගාවලියක් නැහැ.","No tournaments yet."],["අලුත් තරගාවලියක්","New tournament"],["තරගාවලියේ නම","Tournament name"],["තරගාවලිය හදන්න","Create tournament"],["← තරගාවලි ලැයිස්තුව","← Tournament list"],["තරගාවලියේ ශූරයෝ","Tournament champions"],["තරගාවලි","Tournaments"],
+["Backup ගන්න","Take backup"],["Backup දාන්න","Restore backup"],["ඔව්, මකන්න","Yes, delete"],["මකන්න","Delete"],
+["Score දාලා ✓","Scored ✓"],["Score දාන්න","Score"],["දිගටම score කරන්න","Continue scoring"],["පහළින් තරගාවලියක් Open කරලා match එකක් පටන් ගන්න.","Open a tournament below and start a match."],
+["Team එකේ නම","Team name"],["Team එක add කරන්න","Add team"],["තවම team එකක් නැහැ.","No teams yet."],["Team එක තෝරන්න","Select team"],["Team එකක් players","Players per team"],
+["Draw එකක් අඳින්න Teams tab එකේ teams 2ක් හෝ වැඩිය add කරන්න.","To make a draw, add 2 or more teams in the Teams tab."],["Draw වර්ගය","Draw type"],["League (හැම team එකක්ම එක පාරක් ගහනවා)","League (every team plays once)"],["Knockout (පළමු වටය)","Knockout (first round)"],["Draw එක අඳින්න","Make draw"],["ඔව්, පරණ draw එක මාරු කරන්න","Yes, replace the old draw"],["ආයෙ draw කරන්න","Draw again"],["Draw එක බලන්න","View draw"],["Draw එකේ මේ තරගය","In the draw this match is"],
+["Tie වුණා. Super over එකකින් හරි වෙන විදිහකින් හරි දිනපු team එක තෝරන්න.","It was a tie. Pick the team that won (super over or otherwise)."],["Team list එක වෙනස් වෙලා. ආයෙ draw කරන්න.","The team list changed. Draw again."],["Bye (කෙලින්ම ඊළඟ වටයට):","Bye (straight to next round):"],
+["බලා සිටී","Waiting"],["දිනුම් ✓","won ✓"],["ජයග්‍රාහකයා","winner"],["තෝරන්න","Select"],["ඉවරයි","Finished"],["තරග ","Match "],["වටය ","Round "],
+["අලුත් match එකක්","New match"],["කී වෙනි තරගයද","Which match number"],["මුලින් bat කරන team එක","Team batting first"],["අනිත් team එක","Other team"],["Over එකකට balls ගණන","Balls per over"],["Match එක පටන් ගත්තට පස්සේ මේක වෙනස් කරන්න බැහැ.","This cannot be changed after the match starts."],["Match එක පටන් ගන්න","Start match"],["Match එකක් දාන්න මුලින් Teams tab එකේ teams 2ක් add කරන්න.","To add a match, first add 2 teams in the Teams tab."],["මේ තරගාවලියේ තවම match නැහැ.","No matches in this tournament yet."],
+["Batters දාන්න","Set batters"],["අලුත් batter","New batter"],["Batter දාන්න","Add batter"],["ඊළඟ over එකේ bowler (","Next over bowler (not "],[" හැර)",")"],["Over එක පටන් ගන්න","Start over"],["Innings එක ඉවරයි. Target","Innings over. Target"],["දෙවන innings එක පටන් ගන්න","Start second innings"],["Match එක tie","Match tied"],["over එකකට balls","balls per over"],
+["Wide එකට අමතරව දිව්ව runs ගාණ ඔබන්න (නැත්නම් 0)","Tap extra runs run on the wide (or 0)"],["Bat එකෙන් ගත්ත runs ගාණ ඔබන්න (නැත්නම් 0)","Tap runs scored off the bat (or 0)"],["දිව්ව runs ගාණ ඔබන්න","Tap runs run"],["Extra එකක් නම් මුලින් ඒක ඔබලා, පස්සේ runs ඔබන්න","For an extra, tap it first, then tap runs"],
+["Out වුණ විදිහ","How out"],["Out වුණේ (run out නම් විතරක්)","Who is out (run out only)"],["සම්පූර්ණ කළ runs (run out නම් විතරක්)","Runs completed (run out only)"],["Wicket එක දාන්න","Add wicket"],
+["PDF report එක download කරන්න","Download PDF report"],["Result image එක share කරන්න (WhatsApp)","Share result image (WhatsApp)"],["Table image share කරන්න","Share table image"],["Match list එක","Match list"],
+["Retired වුණු අයට ආපහු bat කරන්න පුළුවන්:","Retired batters can return:"],["Ball edit කරන්න","Edit a ball"],["වැරදුණු ball එක ඔබන්න.","Tap the wrong ball."],["Ball එක update කරන්න","Update ball"],["Over එකකට runs","Runs per over"],["Super over එකක් score කරන්න","Score a super over"],["Retire වෙන්නේ","Retiring batter"],["Retired දාන්න","Mark retired"],["Penalty runs (batting team එකට)","Penalty runs (to batting team)"],["Penalty runs දාන්න","Add penalty runs"],
+["Team Show players ලැයිස්තුවෙන් තෝරන්න පුළුවන්. නැත්නම් නම type කරන්න.","You can pick from the Team Show players, or type a name."],["ඉවර වුණු matches විතරයි ගණන් ගන්නේ.","Only finished matches count."],["තවම ඉවර වුණු match එකක් නැහැ.","No finished matches yet."],["තවම stats නැහැ.","No stats yet."],
+["Download එක පටන් ගත්තා: ","Download started: "],["Download එක cancel කළා.","Download cancelled."],["Download කරන්න බැරි වුණා. ආයෙ try කරන්න.","Could not download. Try again."],["Share කළා.","Shared."],["Team Show backup එක දැම්මා.","Team Show backup restored."],["Backup එක දැම්මා.","Backup restored."],["මේ file එක කියවන්න බැහැ. Backup කරපු .json file එක තෝරන්න.","Cannot read this file. Choose a backup .json file."],["තරගාවලිය මැකුවොත් එහි matches ඔක්කොම මැකෙනවා.","Deleting a tournament deletes all its matches."],
+["Local database එක open වුණේ නැහැ. Match save වෙන්නේ නැහැ.","Local database did not open. Matches will not be saved."],["Phone එකේ save කරන්න බැරි වුණා. Browser එක private mode එකේද, storage පිරිලාද බලන්න.","Could not save on this phone. Check private mode or full storage."],["Developer විස්තර සඳහා scan කරන්න","Scan for developer details"],
+["නමක් දාන්න","Enter a name"],["මේ නමින් තරගාවලියක් තියෙනවා","A tournament with this name already exists"],["මේ team එක list එකේ තියෙනවා","This team is already in the list"],["වෙනස් team එකක් තෝරන්න","Pick a different team"],["මේ තරගයට කලින් තරග ඉවර වෙන්න ඕනේ","Earlier matches must finish first"],["එකම bowler ට over දෙකක් එක දිගට දාන්න බැහැ","The same bowler cannot bowl two overs in a row"]
+].sort((x,y)=>y[0].length-x[0].length);
+const RX=[[/wickets (\d+)කින් දිනුම්/g,"won by $1 wickets"],[/runs (\d+)කින් දිනුම්/g,"won by $1 runs"],[/balls (\d+)කින් runs (\d+)ක් ඕන/g,"$2 runs needed from $1 balls"]];
+const trs=s=>{if(LANG!=="en")return s;for(const [a,b] of RX)s=s.replace(a,b);for(const [a,b] of DICT)s=s.split(a).join(b);return s};
+function translateAll(){
+  document.getElementById("lang").textContent=LANG==="en"?"සිං":"EN";
+  if(LANG!=="en")return;
+  for(const root of [document.getElementById("app"),document.querySelector("footer")]){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    for(let n;n=w.nextNode();)if(/[\u0D80-\u0DFF]/.test(n.nodeValue))n.nodeValue=trs(n.nodeValue);
+  }
+}
+const baseRender=render;
+render=()=>{baseRender();translateAll();drawBig()};
+
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  const {a,x,r,id,team}=b.dataset;
+  const {a,x,r,id,team,t:th}=b.dataset;if(th){applyTheme(th);return}
   if(a!=="del"&&a!=="tdel"&&a!=="teamdel")confirmDel=null;
   if(!b.closest("#drawform"))confirmDraw=false;
   note="";
+  if(a&&a!=="eb")editIdx=-1;
   if(a==="pdf"){downloadPdf();return}
+  if(a==="img"){shareImg();return}
+  if(a==="timg"){shareImg(tableImage(),"points-table.png",T.name);return}
   note="";
   if(x){ex=ex===x?"":x;wicketOpen=false;render()}
   else if(r!==undefined)push({t:"ball",x:ex,r:+r});
@@ -496,7 +731,7 @@ document.addEventListener("click",e=>{
     if(!S.inn[S.cur].length&&S.cur)S.cur=0;
     const l=S.inn[S.cur];
     /* remove setup entries together with the ball before them */
-    while(l.length){const t=l.pop().t;if(t==="ball"||t==="open")break}
+    while(l.length){const t=l.pop().t;if(t==="ball"||t==="open"||t==="ret"||t==="pen")break}
     ex="";wicketOpen=false;save();render();
   }  else if(a==="home"){S=null;ex="";wicketOpen=false;render();scrollTo(0,0)}
   else if(a==="tab"){tab=id;document.getElementById("app").innerHTML="";render()}
@@ -519,12 +754,21 @@ document.addEventListener("click",e=>{
   }
   else if(a==="open"){S=matches.find(m=>m.id===id);ex="";wicketOpen=false;render();scrollTo(0,0)}
   else if(a==="del"){if(confirmDel===id){remove(id);confirmDel=null}else confirmDel=id;render()}
+  else if(a==="eb"){editIdx=editIdx===+id?-1:+id;render()}
+  else if(a==="retopen"){xf=xf==="ret"?"":"ret";render()}
+  else if(a==="penopen"){xf=xf==="pen"?"":"pen";render()}
+  else if(a==="so")startSuper();
+  else if(a==="back")push({t:"bat",name:team});
+  else if(a==="big"){big=true;try{document.documentElement.requestFullscreen?.()}catch(e){}render()}
+  else if(a==="bigx"){big=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}render()}
+  else if(a==="lang"){LANG=LANG==="en"?"si":"en";try{localStorage.setItem(LANGKEY,LANG)}catch(e){}render()}
   else if(a==="show")openShow();
   else if(a==="backup")backup();
   else if(a==="restore")document.getElementById("file").click();
 });
 document.addEventListener("change",async e=>{
   /* picking a drawn match number fills in its two teams */
+  if(e.target.id==="mom"){S.mom=e.target.value;save();render();return}
   if(e.target.id==="mn"){
     const g=fixtures(T)[e.target.value-1];
     for(const [id,v] of [["ta",g?.a],["tb",g?.b]]){const el=document.getElementById(id);el.value=v&&teamsOf(T).includes(v)?v:""}
@@ -558,7 +802,7 @@ document.addEventListener("change",async e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), id=e.target.id;
-  const bad=(el,msg)=>{const i=document.getElementById(el);i.setCustomValidity(msg);i.reportValidity();i.oninput=()=>i.setCustomValidity("")};
+  const bad=(el,msg)=>{const i=document.getElementById(el);i.setCustomValidity(trs(msg));i.reportValidity();i.oninput=()=>i.setCustomValidity("")};
   if(id==="newtour"){
     if(!v("tn"))return bad("tn","නමක් දාන්න");
     if(tours.some(t=>t.name===v("tn")))return bad("tn","මේ නමින් තරගාවලියක් තියෙනවා");
@@ -589,6 +833,13 @@ document.addEventListener("submit",e=>{
     if(!v("bn"))return bad("bn","නමක් දාන්න");
     if(v("bn")===current().lastBowler)return bad("bn","එකම bowler ට over දෙකක් එක දිගට දාන්න බැහැ");
     push({t:"bowler",name:v("bn")});
+  }else if(id==="retform"){
+    push({t:"ret",end:v("rw")});
+  }else if(id==="penform"){
+    push({t:"pen",r:+v("pr")});
+  }else if(id==="editball"){
+    const e=S.inn[S.cur][editIdx];if(e){e.x=v("ex2")==="n"?"":v("ex2");e.r=+v("er2")}
+    editIdx=-1;save();render();
   }else if(id==="wicket"){
     const how=v("how"), ro=how==="Run out";
     push({t:"ball",x:ex,r:ro?+v("wr"):0,w:{how,end:ro?v("end"):"str"}});
